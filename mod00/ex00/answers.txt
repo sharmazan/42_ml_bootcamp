@@ -1,0 +1,41 @@
+Output a list of installed packages and their versions.
+
+conda list
+
+
+Show the package metadata of numpy.
+Inside the python, it is better to use metadata from the importlib:
+try:
+    from importlib import metadata
+except ImportError:  # for Python<3.8
+    import importlib_metadata as metadata
+
+nm = metadata.metadata('numpy')
+nm.keys()
+nm.values()
+print(nm.get('Name'))
+
+You could find the installed package's metadata on the filesystem: 
+less /goinfre/ssharmaz/miniconda3/envs/42AI-ssharmaz/lib/python3.7/site-packages/numpy-1.21.5.dist-info/METADATA
+
+
+
+Remove the package numpy.
+
+conda remove numpy
+
+
+(Re)install the package numpy.
+
+conda install numpy
+
+
+Freeze your python packages and their versions in a requirements.txt file you have to turn-in.
+
+for a conda: 
+conda list --export > requirements.txt
+
+general way:
+pip freeze > requirements.txt
+
+
